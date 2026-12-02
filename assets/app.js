@@ -228,7 +228,7 @@ const ua = navigator.userAgent;
 export const platform = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : 'desktop';
 
 // Enlace a la App Store con su campaña (docs/medicion.md §1 del repo de la app). Cada tipo de página
-// tiene su `ct` (web-portada, web-lugar, web-plan, web-ruta, web-perfil; ver assets/campana.js) y un
+// tiene su `ct` (web-portada, web-lugar, web-plan, web-ruta; ver assets/campana.js) y un
 // anuncio con ?c=<campaña> manda sobre él. No se guarda nada ni se registra la visita: el dato solo
 // viaja en el enlace hacia Apple.
 export function appStoreLink() {

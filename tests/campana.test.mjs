@@ -10,7 +10,6 @@ test('cada tipo de página tiene su ct', () => {
   assert.equal(campanaDePagina('/plan/cita/'), 'web-plan');
   assert.equal(campanaDePagina('/plan/ruta/'), 'web-ruta');
   assert.equal(campanaDePagina('/plan/cita/jazz-y-un-trago-juarez/'), 'web-ruta');
-  assert.equal(campanaDePagina('/perfil/'), 'web-perfil');
   assert.equal(campanaDePagina('/soporte/'), 'web-portada');
 });
 

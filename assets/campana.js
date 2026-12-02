@@ -10,7 +10,6 @@ export function campanaDePagina(pathname = '/') {
     // /plan/ y /plan/<plan>/ son el aterrizaje del plan; /plan/ruta/ y /plan/<plan>/<slug>/ son una ruta.
     return partes[1] === 'ruta' || partes.length >= 3 ? 'web-ruta' : 'web-plan';
   }
-  if (partes[0] === 'perfil') return 'web-perfil';
   return CAMPANA_PORTADA;
 }
 
