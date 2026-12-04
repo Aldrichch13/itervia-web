@@ -46,6 +46,7 @@
             <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758466804?pt=128499590&amp;ct=web-portada&amp;mt=8">Descargar para iPhone</a>
             <span class="btn btn-ghost" aria-disabled="true">Android · muy pronto</span>
           </div>
+          <div class="mini-row" id="hero-minis" aria-label="Lugares que ya puedes guardar" hidden></div>
           <p class="fine">Gratis · Sin anuncios · Explora sin cuenta</p>
         </div>
         <div class="hero-card" id="hero-card" aria-live="polite"></div>
@@ -115,7 +116,8 @@
   </footer>
 
   <script type="module">
-    import { featuredPlaces, placeTile, gateTile, skeletonTiles, storeButtons, demoNotice } from '/assets/app.js';
+    import { featuredPlaces, miniTile, placeTile, gateTile, skeletonTiles, storeButtons, demoNotice } from '/assets/app.js';
+    import { conFoto } from '/assets/portada.js';
     import { renderPost } from '/assets/post.js';
 
     document.getElementById('hero-stores').replaceChildren(...storeButtons());
@@ -128,6 +130,8 @@
     try {
       const places = await featuredPlaces(8);
       grid.replaceChildren(...places.map(placeTile), gateTile());
+      const minis = conFoto(places.slice(1), 3);
+      if (minis.length) { const row = document.getElementById('hero-minis'); row.replaceChildren(...minis.map(miniTile)); row.hidden = false; }
       if (places[0]) document.getElementById('hero-card').append(await renderPost(places[0], { compact: true }));
     } catch (e) {
       grid.replaceChildren(gateTile('Ve los lugares en la app'));
