@@ -47,6 +47,8 @@
             <span class="btn btn-ghost" aria-disabled="true">Android · muy pronto</span>
           </div>
           <p class="fine">Gratis · Sin anuncios · Explora sin cuenta</p>
+          <!-- 3 lugares ya publicados, con su foto: qué vas a guardar (itervia-web#18). Se llena con el script. -->
+          <div class="hero-places" id="hero-places" aria-label="Algunos lugares de Itervia" hidden></div>
         </div>
         <div class="hero-card" id="hero-card" aria-live="polite"></div>
       </div>
@@ -117,6 +119,7 @@
   <script type="module">
     import { featuredPlaces, placeTile, gateTile, skeletonTiles, storeButtons, demoNotice } from '/assets/app.js';
     import { renderPost } from '/assets/post.js';
+    import { lugaresConFoto } from '/assets/portada.js';
 
     document.getElementById('hero-stores').replaceChildren(...storeButtons());
     document.getElementById('bottom-stores').replaceChildren(...storeButtons());
@@ -129,6 +132,13 @@
       const places = await featuredPlaces(8);
       grid.replaceChildren(...places.map(placeTile), gateTile());
       if (places[0]) document.getElementById('hero-card').append(await renderPost(places[0], { compact: true }));
+      // Junto al botón: 3 lugares con foto distintos del de la tarjeta (si ninguno trae foto, no se muestra).
+      const conFoto = lugaresConFoto(places.slice(1), 3);
+      if (conFoto.length) {
+        const strip = document.getElementById('hero-places');
+        strip.append(...conFoto.map(placeTile));
+        strip.hidden = false;
+      }
     } catch (e) {
       grid.replaceChildren(gateTile('Ve los lugares en la app'));
     }
