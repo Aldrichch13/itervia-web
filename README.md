@@ -12,7 +12,7 @@ Las decisiones de diseño salen de [`docs/investigacion-diseno-2026-10.md`](http
 
 | Ruta | Qué hace |
 |---|---|
-| `/` | Portada: "¿A dónde vamos?", botones de descarga, una publicación destacada, grid de lo más guardado (8 + "ver todos en la app"), cómo funciona, Guías, promesa de privacidad. **También es el `site_url` de Supabase Auth:** si llega con `code`, `access_token`, `error`… lo pasa a `itervia://auth/callback` antes de pintar. |
+| `/` | Portada: "¿A dónde vamos?", botones de descarga con 3 lugares con foto debajo (`assets/portada.js`, `tests/portada.test.mjs`), una publicación destacada, grid de lo más guardado (8 + "ver todos en la app"), cómo funciona, Guías, promesa de privacidad. **También es el `site_url` de Supabase Auth:** si llega con `code`, `access_token`, `error`… lo pasa a `itervia://auth/callback` antes de pintar. |
 | `/lugar/?id=<uuid>` | Publicación de un lugar: autor (con insignia GUÍA), hasta 3 fotos en carrusel, "Perfecto para…", tags, zona, señal de popularidad y 5 lugares más. Dirección exacta, mapa y horarios quedan en la app. |
 | `/lugar/<uuid>/` | La misma publicación, pero con el `<head>` del lugar (nombre, descripción y su foto en `og:image`) para que la vista previa en WhatsApp o iMessage lleve la foto: los rastreadores no corren JS. Las genera `scripts/lugares.py` (acción `lugares.yml`, cada hora); no se editan a mano. Un lugar nuevo sin página aún cae en `404.html`, que lo manda a `/lugar/?id=`. La app comparte esta forma. |
 | `/perfil/?u=<username>` | Perfil público: nombre, @usuario, insignia, lugares que recomienda (hasta 9) y "Seguir en la app". Lee la vista `public_profiles` (sin correo ni teléfono). |
