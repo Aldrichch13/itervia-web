@@ -206,6 +206,11 @@ export function placeTile(place) {
     photo ? el('img', { src: photo, alt: '', loading: 'lazy' }) : null,
     el('span', { class: 'cap' }, place.name, el('small', {}, perfectPhrase(place))));
 }
+export function miniTile(place) {
+  return el('a', { class: 'mini', href: `/lugar/?id=${place.id}` },
+    el('img', { src: photoURLs(place)[0], alt: '', loading: 'lazy' }),
+    el('span', {}, place.name));
+}
 export function gateTile(text = 'Ve todos en la app') {
   return el('button', { class: 'tile gate', type: 'button', onclick: () => openInstallSheet('grid') }, el('span', {}, '＋'), text);
 }
