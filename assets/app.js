@@ -253,6 +253,11 @@ export function storeButtons({ compact = false } = {}) {
   return platform === 'android' ? [android, ios] : [ios, android];
 }
 
+// Frase junto al botón de descarga: qué va a guardar la persona (itervia-web#21). Sin enlaces ni eventos.
+export function saveHint(que) {
+  return el('p', { class: 'save-hint' }, `Con la app gratis guardas ${que} en tu lista y lo tienes a la mano.`);
+}
+
 const REASONS = {
   like: ['Dale like en la app', 'Los likes ayudan a que los mejores lugares suban. Se hacen desde Itervia.'],
   save: ['Guarda este lugar en la app', 'Arma tu lista de planes y tenla a la mano cuando alguien pregunte "¿a dónde vamos?".'],

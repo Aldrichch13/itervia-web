@@ -120,3 +120,13 @@ test('el botón Descargar de la barra no pierde la portada: / existe y tiene #de
   assert.ok(existsSync(join(RAIZ, 'index.html')));
   assert.match(leer('index.html'), /id="descargar"/);
 });
+
+test('las páginas de lugar y de plan dicen qué se guarda junto al botón de descarga (itervia-web#21), sin enlaces nuevos', () => {
+  const app = leer('assets/app.js');
+  const fn = app.match(/export function saveHint[\s\S]*?\n}\n/)?.[0];
+  assert.ok(fn, 'falta saveHint en app.js');
+  assert.doesNotMatch(fn, /href|apps\.apple\.com|fetch|sendBeacon/, 'saveHint no lleva enlaces ni eventos');
+  assert.match(leer('assets/plan.js'), /saveHint\('este plan'\)/);
+  const sin = lugares.filter(f => !/saveHint\(place\.name\)/.test(leer(f)));
+  assert.deepEqual(sin, [], 'páginas de lugar sin la frase');
+});
