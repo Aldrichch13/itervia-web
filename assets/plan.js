@@ -1,12 +1,14 @@
 // Página de un plan (/plan/<slug>/): a donde aterrizan los anuncios por plan cuando la
 // persona no tiene la app. Con la app instalada, el enlace universal la abre en ese plan.
-import { PLANS, plansFor, planCard, placesForPlan, placeTile, gateTile, skeletonTiles, storeButtons, stickyCTA, demoNotice, el } from '/assets/app.js';
+import { PLANS, plansFor, planCard, placesForPlan, placeTile, gateTile, skeletonTiles, storeButtons, guardaFrase, stickyCTA, demoNotice, el } from '/assets/app.js';
 
 export async function renderPlanPage(slug) {
   const [title, text] = PLANS[slug];
   document.getElementById('plan-title').textContent = title;
   document.getElementById('plan-text').textContent = text;
-  document.getElementById('plan-stores').append(...storeButtons());
+  const stores = document.getElementById('plan-stores');
+  stores.append(...storeButtons());
+  stores.before(el('p', { class: 'save-note' }, guardaFrase()));
   const demo = demoNotice();
   if (demo) document.getElementById('demo-slot').append(demo);
   stickyCTA(title.replace(' en la CDMX', ''), 'Más lugares, por zona y cerca de ti, en la app');

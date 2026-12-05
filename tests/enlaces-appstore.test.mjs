@@ -120,3 +120,15 @@ test('el botón Descargar de la barra no pierde la portada: / existe y tiene #de
   assert.ok(existsSync(join(RAIZ, 'index.html')));
   assert.match(leer('index.html'), /id="descargar"/);
 });
+
+// itervia-web#21: frase de qué se guarda junto al botón de descarga en /lugar/ y /plan/<ocasión>/.
+test('/lugar/ y /plan/<ocasión>/ ponen la frase de guardado junto a storeButtons, sin escribir el enlace a mano', () => {
+  const app = leer('assets/app.js');
+  assert.match(app, /export function guardaFrase/);
+  assert.match(app, /export function guardaBloque[\s\S]*storeButtons\(\)/);
+  assert.match(leer('assets/post.js'), /guardaBloque\(place\.name\)/, 'la publicación de /lugar/ usa guardaBloque');
+  const plan = leer('assets/plan.js');
+  assert.match(plan, /guardaFrase\(\)/, 'plan.js pone la frase junto a plan-stores');
+  assert.match(plan, /storeButtons\(\)/);
+  assert.doesNotMatch(app + plan + leer('assets/post.js'), /fetch\(['"`][^)]*(track|event|analytics)/i);
+});

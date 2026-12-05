@@ -3,7 +3,7 @@
 import { CONFIG } from './config.js';
 import {
   el, chip, avatar, iconButton, openInstallSheet, perfectFor, prefixFor, placeTags, placeCategory,
-  photoURLs, zoneLine, profileById, CATEGORIES, TAGS,
+  photoURLs, zoneLine, profileById, guardaBloque, CATEGORIES, TAGS,
 } from './app.js';
 
 // En la web se ven hasta 3 fotos; la siguiente slide invita a la app.
@@ -78,5 +78,6 @@ export async function renderPost(place, { compact = false } = {}) {
       !compact && tags.length ? el('div', { class: 'row' }, tags.map(t => chip(t, TAGS[t]))) : null,
       zoneLine(place) ? el('p', { class: 'zone' }, `📍 ${zoneLine(place)}`) : null,
       compact ? null : el('button', { class: 'locked', type: 'button', onclick: () => openInstallSheet('route') },
-        '🔒', el('span', {}, 'Dirección exacta, mapa, horarios y estacionamiento en la app'))));
+        '🔒', el('span', {}, 'Dirección exacta, mapa, horarios y estacionamiento en la app')),
+      compact ? null : guardaBloque(place.name)));
 }

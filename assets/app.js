@@ -253,6 +253,18 @@ export function storeButtons({ compact = false } = {}) {
   return platform === 'android' ? [android, ios] : [ios, android];
 }
 
+// Frase corta junto al botón de descarga: qué va a guardar la persona (itervia-web#21). Pura: sin
+// datos de uso. Con `lugar` habla de ese lugar; sin él, del plan.
+export function guardaFrase(lugar) {
+  const n = typeof lugar === 'string' ? lugar.trim() : '';
+  return n ? `Con Itervia guardas ${n} en tu lista y lo tienes a la mano.` : 'Con Itervia guardas este plan y sus lugares en tu lista.';
+}
+export function guardaBloque(lugar) {
+  return el('div', { class: 'save-cta' },
+    el('p', { class: 'save-note' }, guardaFrase(lugar)),
+    el('div', { class: 'store-row' }, storeButtons()));
+}
+
 const REASONS = {
   like: ['Dale like en la app', 'Los likes ayudan a que los mejores lugares suban. Se hacen desde Itervia.'],
   save: ['Guarda este lugar en la app', 'Arma tu lista de planes y tenla a la mano cuando alguien pregunte "¿a dónde vamos?".'],

@@ -63,6 +63,8 @@ h1, h2, h3 { line-height: 1.08; letter-spacing: -0.02em; margin: 0; }
 .btn-block { width: 100%; }
 .btn[aria-disabled="true"] { opacity: .55; cursor: default; }
 .store-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.save-note { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.save-cta { margin-top: 18px; }
 
 /* ----- portada */
 .hero { padding: 48px 0 32px; }
