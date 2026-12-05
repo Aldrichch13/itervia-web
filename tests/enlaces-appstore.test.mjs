@@ -120,3 +120,16 @@ test('el botón Descargar de la barra no pierde la portada: / existe y tiene #de
   assert.ok(existsSync(join(RAIZ, 'index.html')));
   assert.match(leer('index.html'), /id="descargar"/);
 });
+
+test('/lugar/ y /plan/<ocasión>/ dicen qué se guarda junto a los botones de descarga (itervia-web#21)', () => {
+  const app = leer('assets/app.js');
+  assert.match(app, /export function saveNote/);
+  const plan = leer('assets/plan.js');
+  assert.match(plan, /saveNote\(/, 'plan.js debe poner la frase');
+  assert.match(plan, /guarda los lugares de este plan/);
+  const lugar = leer('lugar/index.html');
+  assert.match(lugar, /saveNote\(`Descarga Itervia y guarda \$\{place\.name\} en tu lista\.`\)/);
+  assert.match(lugar, /storeButtons\(\)/, 'el botón junto a la frase sale de storeButtons (mismo ct)');
+  // La frase no trae enlace propio ni analítica.
+  assert.doesNotMatch(app.match(/export function saveNote[\s\S]*?\n}/)[0], /href|fetch|track/);
+});
