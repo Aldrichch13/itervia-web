@@ -10,7 +10,7 @@ export async function renderPlanPage(slug) {
   document.getElementById('plan-stores').after(storeNote('Descarga Itervia gratis y guarda en tu lista los lugares de este plan.'));
   const demo = demoNotice();
   if (demo) document.getElementById('demo-slot').append(demo);
-  stickyCTA(title.replace(' en la CDMX', ''), 'Guarda los lugares de este plan en tu lista');
+  stickyCTA(title.replace(' en la CDMX', ''), 'Más lugares, por zona y cerca de ti, en la app');
 
   // Arriba, los planes como ruta de esta ocasión (docs/planes/ruta.md §7); si fallan, solo lugares.
   plansFor(slug).then(routes => {

@@ -2,7 +2,7 @@
 // cuando alguien comparte un plan y no tiene la app (docs/planes/ruta.md §7 del repo de la app).
 // Con la app instalada, el enlace universal abre el detalle del plan.
 import {
-  PLANS, planBySlug, planFacts, planClock, planCover, photoURLs, perfectPhrase, storeButtons, storeNote,
+  PLANS, planBySlug, planFacts, planClock, planCover, photoURLs, perfectPhrase, storeButtons,
   stickyCTA, demoNotice, openInstallSheet, el,
 } from '/assets/app.js';
 
@@ -59,7 +59,6 @@ export async function renderRoute(slot) {
     el('ol', { class: 'stops' }, plan.stops.map(stopItem)),
     el('button', { class: 'locked', type: 'button', onclick: () => openInstallSheet('plan') },
       '🔒', el('span', {}, 'Mapa con las paradas, horarios de hoy y cómo llegar en la app')),
-    el('div', { class: 'store-row', style: 'margin-top:20px' }, storeButtons()),
-    storeNote('Descarga Itervia gratis y guarda este plan en tu lista.'));
-  stickyCTA(plan.title, 'Guarda este plan en tu lista, gratis');
+    el('div', { class: 'store-row', style: 'margin-top:20px' }, storeButtons()));
+  stickyCTA(plan.title, 'Guárdalo y ve cómo llegar en la app');
 }
