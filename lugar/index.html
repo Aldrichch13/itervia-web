@@ -70,7 +70,7 @@
         document.querySelector('meta[name="description"]').content = `${place.name}: ${perfectPhrase(place).toLowerCase()}. Míralo en Itervia.`;
         document.querySelector('meta[name="apple-itunes-app"]').content = `app-id=6758466804, app-argument=${location.href}`;
         slot.replaceChildren(await renderPost(place));
-        stickyCTA(place.name, 'Guárdalo y ve cómo llegar en la app');
+        stickyCTA(place.name, 'Guarda este lugar en tu lista, gratis');
         const more = await morePlaces(place.id, 5);
         if (more.length) {
           document.getElementById('more').append(...more.map(placeTile), gateTile());

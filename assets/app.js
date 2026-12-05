@@ -253,6 +253,11 @@ export function storeButtons({ compact = false } = {}) {
   return platform === 'android' ? [android, ios] : [ios, android];
 }
 
+// Frase corta junto a los botones de descarga: dice qué va a guardar la persona (itervia-web#21).
+export function storeNote(text) {
+  return el('p', { class: 'store-note' }, text);
+}
+
 const REASONS = {
   like: ['Dale like en la app', 'Los likes ayudan a que los mejores lugares suban. Se hacen desde Itervia.'],
   save: ['Guarda este lugar en la app', 'Arma tu lista de planes y tenla a la mano cuando alguien pregunte "¿a dónde vamos?".'],
