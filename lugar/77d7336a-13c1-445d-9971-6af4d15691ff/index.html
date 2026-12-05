@@ -78,7 +78,7 @@
         document.querySelector('meta[name="apple-itunes-app"]').content = `app-id=6758466804, app-argument=${location.href}`;
         slot.replaceChildren(await renderPost(place));
         slot.append(saveHint(place.name));
-        stickyCTA(place.name, 'Guárdalo en tu lista y ve cómo llegar');
+        stickyCTA(place.name, 'Guárdalo y ve cómo llegar en la app');
         const more = await morePlaces(place.id, 5);
         if (more.length) {
           document.getElementById('more').append(...more.map(placeTile), gateTile());

@@ -255,7 +255,7 @@ export function storeButtons({ compact = false } = {}) {
 
 // Frase junto al botón de descarga: qué va a guardar la persona (itervia-web#21). Sin enlaces ni eventos.
 export function saveHint(que) {
-  return el('p', { class: 'save-hint' }, `Con la app gratis guardas ${que} en tu lista y lo tienes a la mano.`);
+  return el('p', { class: 'save-hint' }, `Con la app guardas ${que} en tu lista y lo tienes a la mano.`);
 }
 
 const REASONS = {
