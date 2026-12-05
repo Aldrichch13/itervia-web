@@ -52,7 +52,7 @@
   </footer>
 
   <script type="module">
-    import { placeById, morePlaces, placeTile, gateTile, stickyCTA, demoNotice, el, perfectPhrase } from '/assets/app.js';
+    import { placeById, morePlaces, placeTile, gateTile, stickyCTA, saveHint, demoNotice, el, perfectPhrase } from '/assets/app.js';
     import { renderPost } from '/assets/post.js';
 
     const slot = document.getElementById('post');
@@ -77,7 +77,8 @@
         document.querySelector('meta[name="description"]').content = `${place.name}: ${perfectPhrase(place).toLowerCase()}. Míralo en Itervia.`;
         document.querySelector('meta[name="apple-itunes-app"]').content = `app-id=6758466804, app-argument=${location.href}`;
         slot.replaceChildren(await renderPost(place));
-        stickyCTA(place.name, 'Guárdalo y ve cómo llegar en la app');
+        slot.append(saveHint(place.name));
+        stickyCTA(place.name, 'Guárdalo en tu lista y ve cómo llegar');
         const more = await morePlaces(place.id, 5);
         if (more.length) {
           document.getElementById('more').append(...more.map(placeTile), gateTile());
